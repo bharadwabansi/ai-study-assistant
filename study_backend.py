@@ -1,5 +1,6 @@
-import os
 import json
+import os
+import streamlit as st
 from dotenv import load_dotenv
 
 from langchain_community.document_loaders import PyPDFLoader
@@ -24,9 +25,15 @@ def get_embeddings():
     )
 
 def get_llm():
+    # st.secrets works on Streamlit Cloud; os.getenv works locally
+    try:
+        api_key = st.secrets["GROQ_API_KEY"]
+    except Exception:
+        api_key = os.getenv("GROQ_API_KEY")
+
     return ChatGroq(
         model="llama-3.1-8b-instant",
-        groq_api_key=os.getenv("GROQ_API_KEY"),
+        groq_api_key=api_key,
         temperature=0.2,
         max_tokens=2048
     )
