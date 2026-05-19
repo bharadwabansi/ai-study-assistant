@@ -93,7 +93,7 @@ def summarise_notes(full_text: str) -> str:
 
 Format your response EXACTLY like this:
 
-## 📌 TL;DR
+## 📌 Summary
 One paragraph overview of what this document is about.
 
 ## 🔑 Key Concepts
